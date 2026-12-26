@@ -5,7 +5,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "rollup --config"
+    "build": "rollup --config && node build-pages.mjs",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

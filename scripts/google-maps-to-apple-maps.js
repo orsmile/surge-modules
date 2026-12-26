@@ -2,7 +2,7 @@
  * Google Maps -> Apple Maps (coordinate-only)
  *
  * Generic mode:
- *   Run from Surge or iOS Shortcuts. Pass the Google Maps URL through
+ *   Run from Surge, Loon or iOS Shortcuts. Pass the Google Maps URL through
  *   $intent.parameter or $argument. A notification opens Apple Maps.
  *
  * HTTP-request mode:
@@ -178,12 +178,6 @@ function resolveUrl(url, visited, depth, callback, retriedShortUrl) {
       return;
     }
 
-    const page = [
-      url,
-      responseUrl || "",
-      location || "",
-      bodyText
-    ].join("\n");
     const previewUrl = extractPreviewUrl(bodyText, url);
 
     if (previewUrl) {
@@ -209,6 +203,12 @@ function resolveUrl(url, visited, depth, callback, retriedShortUrl) {
     continueResponse();
 
     function continueResponse() {
+      const page = [
+        url,
+        responseUrl || "",
+        location || "",
+        bodyText
+      ].join("\n");
       const point = extractCoordinates(page);
 
       if (point) {
@@ -427,7 +427,7 @@ function notifySuccess(point) {
     "Google → Apple Maps",
     coordinate + "  (" + point.source + ")",
     "點一下開啟精確座標",
-    { action: "open-url", url: appleUrl(point) }
+    typeof $loon !== "undefined" ? { openUrl: appleUrl(point) } : { action: "open-url", url: appleUrl(point) }
   );
   $done();
 }
@@ -446,7 +446,7 @@ function notifyFailure(message) {
     "Google → Apple Maps",
     "轉換失敗（點一下複製診斷）",
     message + "\n" + diagnosticHint(),
-    { action: "clipboard", text: fullTrace }
+    typeof $loon !== "undefined" ? { clipboard: fullTrace } : { action: "clipboard", text: fullTrace }
   );
   $done();
 }

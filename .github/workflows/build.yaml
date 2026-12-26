@@ -28,19 +28,16 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: "🚀 Build the project"
         run: pnpm build
-      - name: "Add dist folder"
-        run: |
-          mkdir dist
-          cp -r scripts dist/scripts
-          cp -r modules dist/modules
+      - name: Test shared scripts and published files
+        run: pnpm test
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

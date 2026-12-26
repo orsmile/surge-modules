@@ -15,7 +15,7 @@ $notification.post(
   "Google → Apple Maps",
   "上次診斷（點一下複製）",
   preview(trace, 600),
-  { action: "clipboard", text: trace }
+  typeof $loon !== "undefined" ? { clipboard: trace } : { action: "clipboard", text: trace }
 );
 
 $done();
