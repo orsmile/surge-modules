@@ -1,0 +1,49 @@
+! Title: Shared Custom DNS Rules
+! Description: Shared allowlist and custom rules for home AdGuard Home and cloud AdGuard DNS
+! Homepage: https://github.com/orsmile/surge-modules
+! Last modified: 2026-12-28
+! Expires: 1 days
+
+! --- Mobile App Deep Linking / Universal Links ---
+! Branch.io (Reddit, Spotify, Uber, Airbnb, Notion, Discord, etc.)
+@@||api.branch.io^$important
+@@||api2.branch.io^$important
+@@||api3.branch.io^$important
+@@||protected-api.branch.io^$important
+
+! AppsFlyer / OneLink (Shopee, Klook, Agoda, Booking, Uber Eats, TW apps)
+@@||onelink.appsflyer.com^$important
+@@dlsdk.appsflyer.com^$important
+@@dlsdk.appsflyersdk.com^$important
+@@||gcdsdk.appsflyer.com^$important
+@@||gcdsdk.appsflyersdk.com^$important
+@@||onelinksmartscript.appsflyer.com^$important
+@@||onelinksmartscript.appsflyersdk.com^$important
+
+! Adjust (regional endpoints blocked by AWAvenue ||adjust.com^ & AdGuard/OISD)
+@@||app.eu.adjust.com^$important
+@@||app.us.adjust.com^$important
+@@||app.adjust.world^$important
+
+! Airbridge (root domain blocked by OISD ||airbridge.io^)
+@@||airbridge.io^$important
+
+! Singular (deep-link SDK endpoints)
+@@||i.singular.net^$important
+@@||sdk-api-v1.singular.net^$important
+
+! --- Messaging / LINE Redirects ---
+! Covers both tr.line.me and oa.tr.line.me
+@@||tr.line.me^$important
+
+! --- Shopping / Cashback / Affiliate Redirects ---
+@@||dem.shopee.com^$important
+@@||tracking.shopback.com^$important
+@@||vbtrax.com^$important
+@@||affiliate.klook.com^$important
+@@||partners.agoda.com^$important
+@@||ad.linksynergy.com^$important
+
+! --- Site Compatibility ---
+! Akamai mPulse RUM (blocked by AdGuard ||go-mpulse.net^; needed by some checkout/banking sites)
+@@||s.go-mpulse.net^$important
