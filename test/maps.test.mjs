@@ -79,4 +79,14 @@ test("published plugins preserve routing, hosts and shared script URLs", () => {
     assert.ok(loon.includes('script("' + url + '")'));
     assert.ok(file(path).length > 0);
   }
+  const ncccSurge = file("modules/nccc-3d.module");
+  const ncccLoon = file("loon/nccc-3d.plugin");
+  const ncccUrl = "https://orsmile.github.io/surge-modules/scripts/nccc-3d.js";
+  assert.equal(ncccLoon.match(/^response if \$\{url\} ~= \//gm)?.length, 3);
+  assert.ok(ncccSurge.includes("script-path=" + ncccUrl));
+  assert.ok(ncccLoon.includes('script("' + ncccUrl + '")'));
+  assert.ok(ncccLoon.includes("requires_body=true"));
+  assert.match(ncccLoon, /^hostname = webauthen\.nccc\.com\.tw, 3ds\.cathaybk\.com\.tw, www\.acs3d\.fisc\.com\.tw$/m);
+  assert.ok(!ncccLoon.includes("%APPEND%"));
+  assert.ok(file("scripts/nccc-3d.js").length > 0);
 });
