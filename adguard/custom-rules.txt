@@ -1,7 +1,7 @@
 ! Title: Shared Custom DNS Rules
 ! Description: Shared allowlist and custom rules for home AdGuard Home and cloud AdGuard DNS
 ! Homepage: https://github.com/orsmile/surge-modules
-! Last modified: 2026-12-28
+! Last modified: 2026-12-31
 ! Expires: 1 days
 
 ! --- Mobile App Deep Linking / Universal Links ---
@@ -47,3 +47,7 @@
 ! --- Site Compatibility ---
 ! Akamai mPulse RUM (blocked by AdGuard ||go-mpulse.net^; needed by some checkout/banking sites)
 @@||s.go-mpulse.net^$important
+
+! --- App Launch Ads ---
+! Google Ad Manager (SmartDaily app hangs on launch when this is blocked)
+@@||securepubads.g.doubleclick.net^$important
